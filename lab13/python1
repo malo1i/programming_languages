@@ -1,0 +1,38 @@
+from collections import deque
+
+queue = deque()
+
+while True:
+    print("\n1. Регистрация посетителя")
+    print("2. Обслужить первого")
+    print("3. Просмотреть очередь")
+    print("4. Выход")
+
+    choice = input("Выберите действие: ")
+
+    if choice == "1":
+        name = input("Имя посетителя: ")
+        queue.append(name)
+        print("Посетитель добавлен!")
+
+    elif choice == "2":
+        if queue:
+            print("Обслужен:", queue.popleft())
+        else:
+            print("Очередь пуста!")
+
+    elif choice == "3":
+        if queue:
+            print("\nОчередь:")
+            for i, name in enumerate(queue, 1):
+                print(i, name)
+        else:
+            print("Очередь пуста!")
+
+    elif choice == "4":
+        print("Выход из программы.")
+        break
+
+    else:
+        print("Неверный выбор!")
+        
